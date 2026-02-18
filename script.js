@@ -28,6 +28,9 @@ function validateLogin() {
     const validPassword = 'V3nd@s!2026';
 
     if (user === validUser && password === validPassword) {
+        // Salvar credenciais no localStorage
+        localStorage.setItem('cr_invest_user', user);
+        localStorage.setItem('cr_invest_pass', password);
         // Login bem-sucedido
         errorEl.style.display = 'none';
         goToSlide('slide-intro-1');
@@ -37,6 +40,20 @@ function validateLogin() {
         document.getElementById('login-password').value = '';
     }
 }
+
+// Auto-login: verificar se já logou antes
+function checkAutoLogin() {
+    const savedUser = localStorage.getItem('cr_invest_user');
+    const savedPass = localStorage.getItem('cr_invest_pass');
+    if (savedUser === 'Crinvest' && savedPass === 'V3nd@s!2026') {
+        goToSlide('slide-intro-1');
+    }
+}
+
+// Executar auto-login quando a página carregar
+window.addEventListener('DOMContentLoaded', function() {
+    checkAutoLogin();
+});
 
 // ========== UTILITY ==========
 function formatCurrency(value) {

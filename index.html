@@ -15,48 +15,57 @@
 
 <body>
     <div class="presentation">
+        <!-- Hidden iframe for login form submission (triggers browser password save) -->
+        <iframe name="login-iframe" style="display: none;"></iframe>
+
         <!-- LOGIN: Slide 0 - Autenticação -->
-        <section class="slide active" id="slide-login">
-            <div class="slide-content centered">
-                <div class="logo-premium" style="margin-bottom: 40px;">
-                    <img src="logo-clean.png" alt="CR Invest Logo" class="logo-only" style="max-width: 200px;" />
+        <section class="slide active" id="slide-login"
+            style="padding: 0; display: flex; align-items: center; justify-content: center;">
+            <div
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; gap: 0;">
+                <div style="margin-bottom: 0;">
+                    <img src="logo-clean.png" alt="CR Invest Logo" style="max-width: 200px; display: block;" />
                 </div>
                 <div class="login-container"
-                    style="background: white; padding: 40px 50px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); max-width: 400px; width: 100%;">
+                    style="background: white; padding: 20px 50px 40px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); max-width: 400px; width: 90%; text-align: center;">
                     <h2
                         style="color: #1c1c1c; font-size: 1.5rem; margin-bottom: 8px; font-family: 'Playfair Display', serif;">
                         Área Restrita</h2>
                     <p style="color: #666; font-size: 0.9rem; margin-bottom: 30px;">Faça login para acessar a
                         apresentação</p>
 
-                    <div class="form-group" style="margin-bottom: 20px;">
-                        <label
-                            style="display: block; margin-bottom: 8px; color: #333; font-weight: 500; font-size: 0.9rem;">Usuário</label>
-                        <input type="text" id="login-user" placeholder="Digite seu usuário"
-                            style="width: 100%; padding: 14px 16px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;"
-                            onfocus="this.style.borderColor='#C9A227'" onblur="this.style.borderColor='#ddd'">
-                    </div>
+                    <form id="login-form" action="about:blank" target="login-iframe" method="POST"
+                        onsubmit="validateLogin(); return true;" autocomplete="on">
+                        <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+                            <label for="login-user"
+                                style="display: block; margin-bottom: 8px; color: #333; font-weight: 500; font-size: 0.9rem;">Usuário</label>
+                            <input type="text" id="login-user" name="username" autocomplete="username"
+                                placeholder="Digite seu usuário"
+                                style="width: 100%; padding: 14px 16px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s; box-sizing: border-box;"
+                                onfocus="this.style.borderColor='#C9A227'" onblur="this.style.borderColor='#ddd'">
+                        </div>
 
-                    <div class="form-group" style="margin-bottom: 30px;">
-                        <label
-                            style="display: block; margin-bottom: 8px; color: #333; font-weight: 500; font-size: 0.9rem;">Senha</label>
-                        <input type="password" id="login-password" placeholder="Digite sua senha"
-                            style="width: 100%; padding: 14px 16px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;"
-                            onfocus="this.style.borderColor='#C9A227'" onblur="this.style.borderColor='#ddd'"
-                            onkeypress="if(event.key==='Enter') validateLogin()">
-                    </div>
+                        <div class="form-group" style="margin-bottom: 30px; text-align: left;">
+                            <label for="login-password"
+                                style="display: block; margin-bottom: 8px; color: #333; font-weight: 500; font-size: 0.9rem;">Senha</label>
+                            <input type="password" id="login-password" name="password" autocomplete="current-password"
+                                placeholder="Digite sua senha"
+                                style="width: 100%; padding: 14px 16px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s; box-sizing: border-box;"
+                                onfocus="this.style.borderColor='#C9A227'" onblur="this.style.borderColor='#ddd'">
+                        </div>
 
-                    <button onclick="validateLogin()"
-                        style="width: 100%; padding: 16px; background: linear-gradient(135deg, #C9A227 0%, #E0C068 100%); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: transform 0.2s, box-shadow 0.3s;"
-                        onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(184, 134, 11, 0.3)'"
-                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-                        Entrar
-                    </button>
+                        <button type="submit"
+                            style="width: 100%; padding: 16px; background: linear-gradient(135deg, #C9A227 0%, #E0C068 100%); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: transform 0.2s, box-shadow 0.3s;"
+                            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(184, 134, 11, 0.3)'"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                            Entrar
+                        </button>
 
-                    <p id="login-error"
-                        style="color: #DC2626; font-size: 0.85rem; margin-top: 20px; text-align: center; display: none;">
-                        Usuário ou senha incorretos.
-                    </p>
+                        <p id="login-error"
+                            style="color: #DC2626; font-size: 0.85rem; margin-top: 20px; text-align: center; display: none;">
+                            Usuário ou senha incorretos.
+                        </p>
+                    </form>
                 </div>
             </div>
         </section>
