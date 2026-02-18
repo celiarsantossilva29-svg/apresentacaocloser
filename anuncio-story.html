@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Story</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="anuncio-premium.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 450px;
+            height: 800px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .ad-container {
+            margin: 0 !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-format {
+            width: 100% !important;
+            height: 100% !important;
+            display: flex !important;
+            margin: 0 !important;
+        }
+
+        .display-wrapper {
+            display: block !important;
+            margin: 0 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ad-container story-format">
+        <!-- Background Image -->
+        <div class="ad-hero">
+            <img src="assets/luxury-mansion.png" alt="Mansão de Alto Padrão - High Ticket">
+            <div class="gradient-overlay"></div>
+        </div>
+
+        <!-- Content Overlay -->
+        <div class="ad-content">
+            <header class="ad-header">
+                <div class="brand-tag">CONSÓRCIO</div>
+            </header>
+
+            <div class="headline-section">
+                <h1 class="main-title">CONSÓRCIO <br><span>DE IMÓVEL</span></h1>
+
+                <div class="offer-badge">
+                    <span class="offer-sub">PARCELAS</span>
+                    <span class="offer-main">50%</span>
+                    <span class="offer-sub">MENORES</span>
+                </div>
+            </div>
+
+            <div class="pricing-cards">
+                <div class="price-card">
+                    <span class="label">Carta de</span>
+                    <h3 class="credit-value">R$ 1 MILHÃO</h3>
+                    <div class="divider"></div>
+                    <span class="label">Parcelas de</span>
+                    <p class="installment-value">R$ 2.875</p>
+                </div>
+
+                <div class="price-card featured">
+                    <span class="label">Carta de</span>
+                    <h3 class="credit-value">R$ 2 MILHÕES</h3>
+                    <div class="divider"></div>
+                    <span class="label">Parcelas de</span>
+                    <p class="installment-value">R$ 5.750</p>
+                </div>
+            </div>
+
+            <footer class="ad-footer">
+                <div class="urgency-text">
+                    <strong>VAGAS LIMITADAS</strong><br>
+                    Fechamento esta semana
+                </div>
+                <button class="cta-button">
+                    SIMULAR AGORA
+                </button>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

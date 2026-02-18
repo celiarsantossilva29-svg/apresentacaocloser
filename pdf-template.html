@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            color: #1a1a1a;
+        }
+
+        .pdf-page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            page-break-after: always;
+            background: white;
+            position: relative;
+        }
+
+        .pdf-page:last-child {
+            page-break-after: auto;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .cover-tagline {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .cover-logo {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .cover-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1a1a1a;
+            letter-spacing: 4px;
+        }
+
+        .cover-subtitle {
+            font-size: 14px;
+            color: #666;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .cover-cnpj {
+            position: absolute;
+            bottom: 30mm;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: -20mm -20mm 30px -20mm;
+            width: calc(100% + 40mm);
+        }
+
+        .header-logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .header-title {
+            color: #C9A227;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Method Section */
+        .method-intro {
+            background: #f8f8f8;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 4px solid #C9A227;
+        }
+
+        .method-intro p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .method-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .method-step {
+            text-align: center;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #C9A227 0%, #d4af37 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .step-title {
+            font-size: 11px;
+            font-weight: bold;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .step-desc {
+            font-size: 10px;
+            color: #666;
+        }
+
+        /* Cycles Section */
+        .cycle-box {
+            border: 2px solid #1a1a1a;
+            margin-bottom: 25px;
+        }
+
+        .cycle-header {
+            background: linear-gradient(135deg, #2d3a2d 0%, #1a2a1a 100%);
+            color: white;
+            padding: 12px 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .cycle-content {
+            padding: 0;
+        }
+
+        .cycle-row {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cycle-row:last-child {
+            border-bottom: none;
+        }
+
+        .cycle-label {
+            flex: 1;
+            padding: 12px 20px;
+            font-size: 12px;
+            color: #666;
+            border-right: 1px solid #eee;
+        }
+
+        .cycle-value {
+            flex: 1;
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #C9A227;
+        }
+
+        /* Contemplation Section */
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+
+        .contemp-card {
+            border: 2px solid #1a1a1a;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #C9A227;
+        }
+
+        .contemp-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .contemp-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Commitments Section */
+        .commitment-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border: 1px solid #eee;
+            margin-bottom: 12px;
+            background: #fafafa;
+        }
+
+        .commitment-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #C9A227;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .commitment-text {
+            font-size: 12px;
+            color: #444;
+        }
+
+        .commitment-note {
+            margin-top: 30px;
+            font-size: 11px;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Footer */
+        .page-footer {
+            position: absolute;
+            bottom: 15mm;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 10px;
+            color: #999;
+        }
+
+        /* Comparison Table (Casa) */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th {
+            background: #1a1a1a;
+            color: white;
+            padding: 12px;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f8f8;
+        }
+
+        .highlight-gold {
+            color: #C9A227;
+            font-weight: bold;
+        }
+
+        .highlight-green {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .highlight-red {
+            color: #c62828;
+        }
+
+        /* Client Info */
+        .client-info {
+            background: #f8f8f8;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .client-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .client-date {
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="pdf-content">
+        <!-- Page 1: Cover -->
+        <div class="pdf-page cover-page">
+            <p class="cover-tagline">Sua jornada rumo à liberdade financeira pode começar agora.</p>
+            <img src="logo-clean.png" alt="CR Invest" class="cover-logo">
+            <h1 class="cover-title">CR INVEST</h1>
+            <p class="cover-subtitle">CONSÓRCIOS E INVESTIMENTOS</p>
+            <p class="cover-cnpj">CNPJ: 41.285.485/0001-54</p>
+        </div>
+
+        <!-- Page 2: Method -->
+        <div class="pdf-page">
+            <div class="header-bar">
+                <img src="logo-symbol.png" alt="CR" class="header-logo">
+                <span class="header-title">MÉTODO CR INVEST</span>
+            </div>
+
+            <div class="method-intro">
+                <p>Metodologia comprovada em 5 etapas que transforma crédito em patrimônio através de investimentos
+                    imobiliários estratégicos.</p>
+                <p style="margin-top: 10px;">Cada etapa foi desenhada para maximizar seus resultados e minimizar riscos,
+                    garantindo uma jornada segura rumo à independência financeira.</p>
+            </div>
+
+            <div class="method-steps">
+                <div class="method-step">
+                    <div class="step-circle">1</div>
+                    <p class="step-title">OBTER</p>
+                    <p class="step-desc">Crédito inteligente</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-circle">2</div>
+                    <p class="step-title">ALUGAR</p>
+                    <p class="step-desc">Ganha dinheiro</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-circle">3</div>
+                    <p class="step-title">RECEBA OS LUCROS</p>
+                    <p class="step-desc">Reinvista em novas receitas</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-circle">4</div>
+                    <p class="step-title">COMPRE MAIS IMÓVEIS</p>
+                    <p class="step-desc">O imóvel se paga sozinho</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-circle">5</div>
+                    <p class="step-title">REPITA O PROCESSO</p>
+                    <p class="step-desc">Aumento de seus lucros</p>
+                </div>
+            </div>
+
+            <div class="page-footer">CR INVEST - INVESTIMENTO E CONSÓRCIO<br>CNPJ: 41.285.485/0001-54</div>
+        </div>
+
+        <!-- Pages 3+: Cycles (generated dynamically) -->
+        <div id="pdf-cycles-container"></div>
+
+        <!-- Contemplation Page -->
+        <div class="pdf-page" id="pdf-contemplation-page">
+            <div class="header-bar">
+                <img src="logo-symbol.png" alt="CR" class="header-logo">
+                <span class="header-title">MÉTODO CR INVEST</span>
+            </div>
+
+            <h2 class="section-title">MANEIRAS DE CONTEMPLAR</h2>
+
+            <div class="contemp-card">
+                <p class="contemp-title">SORTEIO</p>
+                <p class="contemp-desc">Contemplação através de sorteio mensal realizado pela administradora</p>
+            </div>
+
+            <div class="contemp-card">
+                <p class="contemp-title">LANCE LIVRE</p>
+                <p class="contemp-desc">Oferta de lance livre em assembleia para contemplação imediata</p>
+            </div>
+
+            <div class="contemp-card">
+                <p class="contemp-title">LANCE FIXO</p>
+                <p class="contemp-desc">Lance de 30% ou 50% onde definimos a estratégia com base no conhecimento da
+                    nossa curadoria</p>
+            </div>
+
+            <div class="page-footer">CR INVEST - INVESTIMENTO E CONSÓRCIO<br>CNPJ: 41.285.485/0001-54</div>
+        </div>
+
+        <!-- Commitments Page -->
+        <div class="pdf-page">
+            <div class="header-bar">
+                <img src="logo-symbol.png" alt="CR" class="header-logo">
+                <span class="header-title">MÉTODO CR INVEST</span>
+            </div>
+
+            <h2 class="section-title">COMPROMISSOS PARA DAR CERTO</h2>
+
+            <div class="commitment-item">
+                <span class="commitment-number">1</span>
+                <span class="commitment-text">Manter o aporte mensal conforme planejado na simulação</span>
+            </div>
+
+            <div class="commitment-item">
+                <span class="commitment-number">2</span>
+                <span class="commitment-text">Reinvestir a renda gerada para acelerar os resultados</span>
+            </div>
+
+            <div class="commitment-item">
+                <span class="commitment-number">3</span>
+                <span class="commitment-text">Manter documentação e prazos sempre em dia</span>
+            </div>
+
+            <div class="commitment-item">
+                <span class="commitment-number">4</span>
+                <span class="commitment-text">Seguir a disciplina financeira e orientações da consultoria</span>
+            </div>
+
+            <div class="commitment-item">
+                <span class="commitment-number">5</span>
+                <span class="commitment-text">Participar de revisões periódicas da estratégia de investimento</span>
+            </div>
+
+            <p class="commitment-note">O cumprimento desses compromissos é essencial para o sucesso da estratégia de
+                investimento e para alcançar os resultados projetados na simulação.</p>
+
+            <div class="page-footer">CR INVEST - INVESTIMENTO E CONSÓRCIO<br>CNPJ: 41.285.485/0001-54</div>
+        </div>
+    </div>
+</body>
+
+</html>
